@@ -28,6 +28,12 @@
 4. 运行：双击 `run_web.bat`（网页控制台）或 `run_daily_debug.bat`（可见终端）。
 5. 推送：设置环境变量 `CGYY_NOTIFY_URL`（Server酱 SendKey）即可微信通知。
 
+## 定时任务（Windows 计划任务）
+Windows 上没有 cron/systemd，**每日自动抢只能用「任务计划程序」实现**（替代原版 Linux 的 systemd/xvfb 方案）：
+- 打开「任务计划程序」→ 新建任务 → 触发器「每天 06:00」→ 操作「启动程序」指向 `run_daily.bat`（“起始于/工作目录”设为项目目录）；
+- 建议用 **python 的绝对路径**（Windows 上裸 `python` 可能命中应用商店 stub 导致空跑）；可勾选“唤醒计算机运行此任务”；
+- 任务输出写到 `artifacts/daily/task_run.log`，可据此排查。
+
 ## 归属与声明
 - 基于 [ykeon46/cgyy](https://github.com/ykeon46/cgyy)，保留原作者署名与其 LICENSE。
 - 本项目仅供本人在校正常预约、学习交流；请遵守学校规定，勿用于违规抢票、倒卖或任何滥用。
